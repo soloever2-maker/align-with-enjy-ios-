@@ -22,17 +22,68 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: soloever2-maker/Wellness-hub
-          ref: e4de2a25bd14dff0e77bef88a82fc521f3e5e4cd
+          ref: 79da27ebe5c4d448a66317a3e32382cdfb9a2b32
           path: source
           persist-credentials: false
       - name: Run session regression tests
         working-directory: source
-        run: node --test tests/session-guard.test.cjs
+        run: node --test tests/*.test.cjs
       - name: Package local test pair
         run: bash beta/build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: EnjyBeta
+          name: unsigned-internal
           path: out/*.apk
           if-no-files-found: error
+          retention-days: 1
+  sign:
+    needs: beta
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: unsigned-internal
+          path: unsigned
+      - name: Verify both versions with one signer
+        id: verify
+        shell: bash
+        env:
+          BETA_PACKAGE: ${{ secrets.ENJY_LAB_SIGNING_V1 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          mkdir signed
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          if [ -n "$BETA_PACKAGE" ]; then
+            printf '%s' "$BETA_PACKAGE" | base64 -d > "$tmp/config"
+            export PFX_PASS=$(jq -er .pass "$tmp/config")
+            jq -er .pfx "$tmp/config" | base64 -d > "$tmp/key.p12"
+            echo "persistent=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Temporary CI verification only. Installable artifacts withheld until a persistent signer is configured."
+            export PFX_PASS=$(openssl rand -hex 24)
+            keytool -genkeypair -alias test -keystore "$tmp/key.p12" -storetype PKCS12 -storepass:env PFX_PASS -keyalg RSA -keysize 3072 -dname 'CN=CI only' -validity 2
+          fi
+          unset BETA_PACKAGE
+          for v in 1 2; do
+            apk=signed/EnjyLab-$v.apk
+            "$tools/zipalign" -f -P 16 4 "unsigned/EnjyBeta-$v.apk" "$tmp/aligned.apk"
+            "$tools/apksigner" sign --ks "$tmp/key.p12" --ks-type PKCS12 --ks-pass env:PFX_PASS --out "$apk" "$tmp/aligned.apk"
+            "$tools/apksigner" verify --print-certs "$apk" | grep 'certificate SHA-256' > "$tmp/cert$v"
+            "$tools/aapt" dump badging "$apk" > "$tmp/info"
+            grep -F "package: name='com.alignwithenjy.app.lab' versionCode='$((GITHUB_RUN_NUMBER * 2 + v))'" "$tmp/info"
+            if grep -q 'android.permission.INTERNET' "$tmp/info"; then exit 1; fi
+            sha256sum "$apk"
+          done
+          diff "$tmp/cert1" "$tmp/cert2"
+          cat "$tmp/cert1"
+      - uses: actions/upload-artifact@v4
+        if: steps.verify.outputs.persistent == 'true'
+        with:
+          name: EnjyLab
+          path: signed/*.apk
           retention-days: 14
