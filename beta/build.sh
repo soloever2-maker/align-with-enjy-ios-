@@ -19,7 +19,8 @@ python3 beta/manifest.py
 cd android
 chmod +x gradlew
 tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-for v in 1 2; do
+for v in 3; do
+  sed -i -E "s/versionName \"[^\"]+\"/versionName \"1.1.0\"/" app/build.gradle
   code=$((GITHUB_RUN_NUMBER * 2 + v))
   sed -i -E "s/versionCode [0-9]+/versionCode $code/" app/build.gradle
   echo "window.stage=$v" > ../beta-web/stage.js

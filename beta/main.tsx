@@ -1,3 +1,4 @@
+import {Studio} from './Studio'
 import {createRoot} from 'react-dom/client'
 import {useState} from 'react'
 import {AuthGuard} from './guard'
@@ -37,12 +38,12 @@ function Home(){
   return <><h1>{signed?'أهلًا يا كريم':'حساب تجريبي'}</h1>
     {signed?<><p>الجلسة مفتوحة · البصمة {ready?'مفعّلة':'غير مفعّلة'}</p>
     <button disabled={busy} onClick={verify}>{ready?'إعادة تفعيل البصمة':'تفعيل البصمة'}</button>
-    {ready&&window.stage===2&&<button disabled={busy} onClick={checkSharedDevice}>اختبار حساب تاني على نفس الجهاز</button>}
-    {window.stage===2&&<button disabled={busy} onClick={()=>{sessionStorage.failOnce='1';location.reload()}}>محاكاة فشل تحميل الحساب</button>}
+    {ready&&window.stage>=2&&<button disabled={busy} onClick={checkSharedDevice}>اختبار حساب تاني على نفس الجهاز</button>}
+    {window.stage>=2&&<button disabled={busy} onClick={()=>{sessionStorage.failOnce='1';location.reload()}}>محاكاة فشل تحميل الحساب</button>}
     <button disabled={busy} className="alt" onClick={()=>{localStorage.removeItem('member');location.reload()}}>خروج من الحساب التجريبي</button></>:<>
     {ready&&<button disabled={busy} onClick={verify}>الدخول بالبصمة</button>}
     <button disabled={busy} className={ready?'alt':''} onClick={enter}>دخول تجريبي</button></>}
     <p role="status">{note}</p></>
 }
 document.querySelector('b').textContent='ENJY  /  LAB  0'+window.stage
-createRoot(document.getElementById('root')).render(localStorage.member?<AuthGuard><Home/></AuthGuard>:<Home/>)
+createRoot(document.getElementById('root')).render(localStorage.member?<AuthGuard><Studio><Home/></Studio></AuthGuard>:<Home/>)
