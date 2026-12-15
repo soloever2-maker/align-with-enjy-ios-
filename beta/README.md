@@ -1,4 +1,4 @@
-# Enjy Lab 03
-Install EnjyLab-3.apk on top of Lab 02. Never install unsigned-internal. This is an offline Android fixture with an independent application ID. Account controls are now under the fourth tab. Android Lab 02 passed the seven manual checks on one test device, as reported on 2026-12-15. Store upgrades and remote sessions remain untested.
+# Enjy Lab 04
+Install EnjyLab-4.apk over Lab 03. The nine manual Lab 03 scenarios passed on one Android device as reported on 2026-12-15. Never install unsigned-internal.
 
-The initial demo package has four credits. Book a later class, restart, cancel it, then try cancelling the earliest class. Check the balance after each step. Freeze and resume, try an empty one-class package after use, then reset via the packages tab. Reset only replaces the booking fixture. The clock uses the device timezone. Each new release must increment the Android version code and verify the persistent signing certificate.
+The schedule opens a separate payment and waitlist simulation. No network or transfer. Pending requests survive relaunch. Approval, rejection, seat release and clock advances are explicit test actions. Reminder messages are in-app previews only. The simulation uses its own storage key, preserves earlier booking and account data, and does not test real payment processing, competing users or push delivery.
