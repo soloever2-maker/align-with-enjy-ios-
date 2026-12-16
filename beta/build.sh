@@ -14,15 +14,15 @@ echo 'window.stage=1' > www/stage.js
 mkdir -p beta-web
 cp www/{index.html,app.js,stage.js} beta-web/
 sed -i 's/"www"/"beta-web"/' capacitor.config.json
-echo 'window.stage=6' > beta-web/stage.js
+echo 'window.stage=7' > beta-web/stage.js
 CHROME_BIN="$(command -v google-chrome)" node beta/ui-smoke.mjs
 npx --no-install cap add android
 python3 beta/manifest.py
 cd android
 chmod +x gradlew
 tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-for v in 6; do
-  sed -i -E "s/versionName \"[^\"]+\"/versionName \"1.4.0\"/" app/build.gradle
+for v in 7; do
+  sed -i -E "s/versionName \"[^\"]+\"/versionName \"1.5.0\"/" app/build.gradle
   code=$((GITHUB_RUN_NUMBER * 2 + v))
   sed -i -E "s/versionCode [0-9]+/versionCode $code/" app/build.gradle
   echo "window.stage=$v" > ../beta-web/stage.js

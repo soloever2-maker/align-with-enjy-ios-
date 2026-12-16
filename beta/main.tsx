@@ -37,15 +37,15 @@ function Home(){
       }
     }catch{tell(t('تعذّر تشغيل البصمة. جرّب تاني.'))}finally{setBusy(false)}
   }
-  return <><h1>{signed?t('أهلًا يا كريم'):t('حساب تجريبي')}</h1>
+  return <>{signed?<h2>{ar?'الدخول والأمان':'Sign-in & security'}</h2>:<h1>{t('حساب تجريبي')}</h1>}
     {signed?<><p>{t('الجلسة مفتوحة · البصمة ')}{ready?t('مفعّلة'):t('غير مفعّلة')}</p>
     <button disabled={busy} onClick={verify}>{ready?t('إعادة تفعيل البصمة'):t('تفعيل البصمة')}</button>
-    {ready&&window.stage>=2&&<button disabled={busy} onClick={checkSharedDevice}>{t('اختبار حساب تاني على نفس الجهاز')}</button>}
+    <details className="tools"><summary>{ar?"اختبارات الدخول":"Sign-in tests"}</summary>{ready&&window.stage>=2&&<button disabled={busy} onClick={checkSharedDevice}>{t('اختبار حساب تاني على نفس الجهاز')}</button>}
     {window.stage>=2&&<button disabled={busy} onClick={()=>{sessionStorage.failOnce='1';location.reload()}}>{t('محاكاة فشل تحميل الحساب')}</button>}
-    <button disabled={busy} className="alt" onClick={()=>{localStorage.removeItem('member');location.reload()}}>{t('خروج من الحساب التجريبي')}</button></>:<>
+    </details><button disabled={busy} className="alt" onClick={()=>{localStorage.removeItem('member');location.reload()}}>{t('خروج من الحساب التجريبي')}</button></>:<>
     {ready&&<button disabled={busy} onClick={verify}>{t('الدخول بالبصمة')}</button>}
     <button disabled={busy} className={ready?'alt':''} onClick={enter}>{t('دخول تجريبي')}</button></>}
     <p role="status">{note}</p></>
 }
-document.querySelector('footer').textContent='LAB 06 · '+(ar?'نسخة تجريبية · البيانات على الجهاز فقط':'Demo · Data stays on this device')
+document.querySelector('footer').textContent='LAB 07 · '+(ar?'نسخة تجريبية · البيانات على الجهاز فقط':'Demo · Data stays on this device')
 createRoot(document.getElementById('root')).render(localStorage.member?<AuthGuard><Studio><Home/></Studio></AuthGuard>:<><div className="brand"><span>Align with Enjy</span></div><Home/><Language/></>)

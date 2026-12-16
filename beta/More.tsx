@@ -44,7 +44,7 @@ export function More({tab,open,upcoming,classes,day,time,tools,children}){
  <div><div className="row"><strong>Align with Enjy</strong><button className="close" aria-label={l('Close','إغلاق')} onClick={()=>drawer.current.close()}>×</button></div>
  {links([7,8,9,10,11,3,12,13])}{website}</div></dialog>
  {(tab>=6||tab===4)&&<h1>{titles[tab]}</h1>}
- {tab===4&&<>{links([3,13,11])}{tools}<article>{children}</article></>}
+ {tab===4&&<>{links([3,13,11])}<article>{children}</article>{tools}</>}
  {tab===6&&<><section className="land"><h2>{l('Move with Enjy','اتحرّك مع إنجي')}</h2><p>{l('From a private class to a weekend away.','من جلسة خاصة لرحلة آخر الأسبوع.')}</p></section>{links([7,8,9,10,11])}{website}</>}
  {tab===7&&<article><h2>Align with Enjy</h2><p>{l('Explore movement with Enjy through yoga, Pilates and aqua aerobics. Choose a group class or explore one-to-one sessions.','اكتشف مع إنجي اليوجا والبيلاتس والتمارين المائية. اختار حصة جماعية أو اتعرّف على الجلسات الفردية.')}</p>{links([8,9])}<button onClick={()=>visit(1)}>{t('عرض الجدول')}</button></article>}
  {tab===8&&<article><h2>{l('One-to-one practice','تدريب فردي')}</h2><p>{l('Choose a focus for your sample session. No request will be sent.','اختار هدف الجلسة التجريبية. مش هيتبعت أي طلب.')}</p>
