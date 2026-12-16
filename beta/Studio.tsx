@@ -67,6 +67,15 @@ export function Studio({children}){
   const active=status===t('نشطة')
   const dates=Array.from(new Set(future.map(c=>day(c.time))))
   const shown=future.filter(c=>(!when||when===day(c.time))&&(!available||(c.spots>0&&!s.ids.includes(c.id))))
+  const descriptions=[
+    l('Gentle stretches paired with slow breathing.','إطالات هادية مع تنفّس بطيء.'),
+    l('Controlled mat exercises focused on core strength.','تمارين على المات مع التركيز على عضلات الجذع.'),
+    l('Rhythmic cardio movements in the pool.','حركات كارديو إيقاعية في حمام السباحة.'),
+    l('Flow between poses with a focus on balance and strength.','انتقالات بين وضعيات اليوجا مع التركيز على القوة والتوازن.'),
+    l('Step sequences mixed with strength exercises.','خطوات على الستيب مع تمارين تقوية.'),
+    l('Dance combinations set to music.','حركات رقص متتابعة مع الموسيقى.'),
+    l('Alternate cardio intervals with strength exercises.','تمارين كارديو وتقوية بالتبادل.')
+  ]
   function card(c){
     const booked=s.ids.includes(c.id),past=c.time<=now,late=c.time-now<2*hour
     const disabled=past||(booked?late:!c.spots||!active)
@@ -74,6 +83,7 @@ export function Studio({children}){
     return <article key={c.id} className="session">
       <div className="row"><span className="time">{time(c.time)}</span><span className={'tag '+(booked?'ok':'')}>{meta}</span></div>
       <div className="className"><Motif id={c.id}/><div><h3>{nameOf(c.name)}</h3><small>{day(c.time)}</small></div></div>
+      {!past&&<details className="info"><summary>{l('Class details','تفاصيل الحصة')}</summary><p>{descriptions[c.id]}</p>{!booked&&!!c.spots&&active&&<small>{l('Cost · 1 class credit','التكلفة · حصة من الباقة')}</small>}{!booked&&!!c.spots&&!late&&<small>{t('تقدر تلغي لحد ')}{date(c.time-2*hour)}</small>}</details>}
       {booked&&!late&&<small className="deadline">{t('تقدر تلغي لحد ')}{date(c.time-2*hour)}</small>}
       {!past&&!booked&&!c.spots&&tab===1&&<button className="alt alternatives" onClick={()=>{choose('');filter(true);window.scrollTo(0,0)}}>{l('See open classes','شوف الحصص المتاحة')}</button>}
       {late&&!past&&(booked||!!c.spots)&&<p className="warning">{booked?t('مهلة الإلغاء انتهت.'):t('فاضل أقل من ساعتين. مش هتقدر تلغي بعد الحجز.')}</p>}
@@ -93,7 +103,7 @@ export function Studio({children}){
   const empty=<article>{t('مواعيد التجربة خلصت. لجدول جديد، افتح «حسابي» ثم «أدوات الاختبار» واختار «إعادة ضبط الرصيد والجدول».')}<button onClick={()=>open(4)}>{t('حسابي')}</button></article>
   return <>
   <More {...{tab,open,upcoming,classes:all,day,time,tools}}>{children}</More>
-  <nav aria-label={ar?"التنقل الرئيسي":"Main"}>{[0,1,6,2,4].map(i=><button key={i} aria-current={tab===i?'page':undefined} onClick={()=>open(i)}><Icon i={i}/>{nav[i]}</button>)}</nav>
+  <nav aria-label={ar?"التنقل الرئيسي":"Main"}>{[0,1,6,2,4].map(i=><button key={i} aria-current={tab===i||(i===6&&tab>=7&&tab<=11)?'page':undefined} onClick={()=>open(i)}><Icon i={i}/>{nav[i]}</button>)}</nav>
   {notice&&<aside role="status" className={receipt?'receipt':''}>{notice}{receipt&&<><strong>{receipt.detail} · {receipt.body}</strong><small>{t('رصيد الباقة')} · {s.left}{t(' من ')}{s.count}</small><button onClick={()=>open(receipt.op==='book'?2:1)}>{receipt.op==='book'?t('حجوزاتي'):t('عرض الجدول')}</button></>}</aside>}
   {tab===0&&<>
     <p className="today">{day(now)}</p><h1>{t('أهلًا يا كريم')}</h1>

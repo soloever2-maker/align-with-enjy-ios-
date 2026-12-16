@@ -1,3 +1,4 @@
+import {Discover} from './Discover'
 import {useRef,useState} from 'react'
 import {ar,t,nameOf} from './language'
 import {flowKey} from './flow.mjs'
@@ -45,11 +46,7 @@ export function More({tab,open,upcoming,classes,day,time,tools,children}){
  {links([7,8,9,10,11,3,12,13])}{website}</div></dialog>
  {(tab>=6||tab===4)&&<h1>{titles[tab]}</h1>}
  {tab===4&&<>{links([3,13,11])}<article>{children}</article>{tools}</>}
- {tab===6&&<><section className="land"><h2>{l('Move with Enjy','اتحرّك مع إنجي')}</h2><p>{l('From a private class to a weekend away.','من جلسة خاصة لرحلة آخر الأسبوع.')}</p></section>{links([7,8,9,10,11])}{website}</>}
- {tab===7&&<article><h2>Align with Enjy</h2><p>{l('Explore movement with Enjy through yoga, Pilates and aqua aerobics. Choose a group class or explore one-to-one sessions.','اكتشف مع إنجي اليوجا والبيلاتس والتمارين المائية. اختار حصة جماعية أو اتعرّف على الجلسات الفردية.')}</p>{links([8,9])}<button onClick={()=>visit(1)}>{t('عرض الجدول')}</button></article>}
- {tab===8&&<article><h2>{l('One-to-one practice','تدريب فردي')}</h2><p>{l('Choose a focus for your sample session. No request will be sent.','اختار هدف الجلسة التجريبية. مش هيتبعت أي طلب.')}</p>
- {['Gentle Yoga','Power Mat Pilates'].map(n=><details key={n}><summary>{nameOf(n)}</summary>{n==='Gentle Yoga'?l('Breathing, mobility and gentle stretches.','تنفّس وحركة وإطالات هادية.'):l('Core strength, balance and control.','تقوية عضلات الجذع والتوازن والتحكّم.')}</details>)}{website}</article>}
- {tab===9&&<><section className="land"><small>{l('SAMPLE RETREAT','رحلة تجريبية')}</small><h2>{l('A weekend by the sea','ويك إند على البحر')}</h2></section><article><h2>{l('Weekend plan','برنامج الرحلة')}</h2><p>{l('Friday · Sunset yoga and guided breathing.','الجمعة · يوجا وقت الغروب وتمارين تنفّس.')}</p><p>{l('Saturday · Morning Pilates and a beach walk.','السبت · بيلاتس الصبح ومشي على الشاطئ.')}</p><small>{l('Illustrative only. No live dates or reservations.','مثال للتجربة فقط. مفيش مواعيد أو حجوزات فعلية.')}</small>{website}</article></>}
+ {tab>=6&&tab<=9&&<Discover {...{tab,visit,links,website}}/>}
  {tab===10&&<>{links([11])}<p>{l('Only reviews saved on this device appear here.','هنا هتشوف التقييمات المحفوظة على الجهاز بس.')}</p>{reviews.map((r,i)=><article key={i}><strong>{nameOf(r.name)} · {r.score}/5</strong><p dir="auto">{r.text}</p></article>)}</>}
  {tab===11&&<article><form onSubmit={submit}><label>{l('Class','الحصة')}<select name="class">{classes.map(c=><option key={c.id} value={c.name}>{nameOf(c.name)}</option>)}</select></label>
  <label>{l('Rating','التقييم')}<select name="score" required defaultValue=""><option value="" disabled>—</option>{[5,4,3,2,1].map(n=><option key={n} value={n}>{n}/5</option>)}</select></label>

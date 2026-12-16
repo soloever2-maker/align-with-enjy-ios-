@@ -3,9 +3,9 @@ import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
 import puppeteer from 'puppeteer-core'
 const srv=createServer((req,res)=>{
-  const file={'/':'index.html','/stage.js':'stage.js','/app.js':'app.js'}[req.url]
+  const file={'/':'index.html','/enjy.jpg':'enjy.jpg','/stage.js':'stage.js','/app.js':'app.js'}[req.url]
   if(!file){res.writeHead(404);res.end();return}
-  res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript':'text/html; charset=utf-8')
+  res.setHeader('Content-Type',file.endsWith('.jpg')?'image/jpeg':file.endsWith('.js')?'text/javascript':'text/html; charset=utf-8')
   res.end(readFileSync('beta-web/'+file))
 })
 await new Promise(r=>srv.listen(0,'127.0.0.1',r))
@@ -34,6 +34,8 @@ try{
   }
   await check('.balance')
   await press('.hero button')
+  await press('.info summary')
+  await check('.info[open] p')
   await check('.alternatives')
   assert.equal(await p.$$eval('.session',x=>x.length),7)
   await press('.alternatives')
@@ -86,7 +88,26 @@ try{
   assert.equal(await p.$eval('html',el=>el.lang),'en')
   for(const id of [7,8,9,10,11]){
     await press('nav button:nth-child(3)')
-    await press('main .land + .links [data-page="'+id+'"]')
+    await p.$eval('.portrait',im=>im.decode())
+    await press('#root > [data-page="'+id+'"],.choices [data-page="'+id+'"],#root > .links [data-page="'+id+'"]')
+    if(id===7)await check('article details')
+    if(id===8){
+      await p.select('[name=type]','2')
+      await p.select('[name=slot]','3')
+      await p.$eval('[name=date]',el=>{el.value=el.min})
+      await press('.saveDraft')
+      await check('.summary')
+      await press('.editDraft')
+      await p.select('[name=slot]','4')
+      await press('.saveDraft')
+      await check('.summary')
+    }
+    if(id===9){
+      await press('.days button:last-child')
+      assert.equal(await p.$eval('.stop b',el=>el.textContent),'8 AM')
+      await press('.bookmark')
+      await check('.bookmark[aria-pressed=true]')
+    }
     await check('h1')
   }
   await p.select('select[name=score]','5')
@@ -111,6 +132,16 @@ try{
   assert.equal(await p.$$eval('.session',x=>x.length),5)
   await press('.dates button:last-child')
   await check('.dates button[aria-pressed=true]')
+  await press('nav button:nth-child(3)')
+  await press('.choices [data-page="8"]')
+  await check('.summary')
+  assert.match(await p.$eval('.summary',el=>el.textContent),/المساء/)
+  await press('.backExplore')
+  await press('.choices [data-page="9"]')
+  await check('.bookmark[aria-pressed=true]')
+  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('enjy.lab.booking.v1')).left),3)
+  assert.deepEqual(errors,[])
+  console.log('Photo, private draft, retreat and class details verified',width)
   console.log('Persistent booking and bilingual navigation verified',width)
   await context.close()
  }
