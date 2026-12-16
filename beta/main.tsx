@@ -47,5 +47,5 @@ function Home(){
     <button disabled={busy} className={ready?'alt':''} onClick={enter}>{t('دخول تجريبي')}</button></>}
     <p role="status">{note}</p></>
 }
-document.querySelector('footer').textContent='LAB 08 · '+(ar?'نسخة تجريبية · البيانات على الجهاز فقط':'Demo · Data stays on this device')
+document.querySelector('footer').textContent='LAB 09 · '+(ar?'نسخة تجريبية · البيانات على الجهاز فقط':'Demo · Data stays on this device')
 createRoot(document.getElementById('root')).render(localStorage.member?<AuthGuard><Studio><Home/></Studio></AuthGuard>:<><div className="brand"><span>Align with Enjy</span></div><Home/><Language/></>)

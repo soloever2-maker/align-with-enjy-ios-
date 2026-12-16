@@ -15,15 +15,15 @@ mkdir -p beta-web
 cp source/public/images/trainer/enjy-hero.jpg beta-web/enjy.jpg
 cp www/{index.html,app.js,stage.js} beta-web/
 sed -i 's/"www"/"beta-web"/' capacitor.config.json
-echo 'window.stage=8' > beta-web/stage.js
+echo 'window.stage=9' > beta-web/stage.js
 CHROME_BIN="$(command -v google-chrome)" node beta/ui-smoke.mjs
 npx --no-install cap add android
 python3 beta/manifest.py
 cd android
 chmod +x gradlew
 tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-for v in 8; do
-  sed -i -E "s/versionName \"[^\"]+\"/versionName \"1.6.0\"/" app/build.gradle
+for v in 9; do
+  sed -i -E "s/versionName \"[^\"]+\"/versionName \"1.7.0\"/" app/build.gradle
   code=$((GITHUB_RUN_NUMBER * 2 + v))
   sed -i -E "s/versionCode [0-9]+/versionCode $code/" app/build.gradle
   echo "window.stage=$v" > ../beta-web/stage.js

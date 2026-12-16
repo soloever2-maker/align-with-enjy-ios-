@@ -25,6 +25,7 @@ function Motif({id}){
  </svg>
 }
 export function Studio({children}){
+  const [display,rename]=useState(()=>localStorage.getItem('enjy.lab.display')||(ar?'كريم':'Karim'))
   const [tab,go]=useState(()=>history.state?.view||0),[s,set]=useState(()=>read(localStorage)),[notice,say]=useState('')
   const [ask,prompt]=useState(null),dialog=useRef(null)
   const [when,choose]=useState(''),[available,filter]=useState(false)
@@ -102,11 +103,11 @@ export function Studio({children}){
     {packages.map(([n,d])=><button key={n} className="alt" onClick={()=>prompt({op:'reset',id:n,title:t('إعادة الرصيد إلى ')+n+t('؟'),body:t('هتتمسح حجوزات الجدول وتتبدّل الباقة التجريبية. البصمة وحسابك هيفضلوا زي ما هم.')})}>{n===1?t('حصة واحدة · يوم واحد'):n+t(' حصص · ')+d+t(' يوم')}</button>)}</details></details>
   const empty=<article>{t('مواعيد التجربة خلصت. لجدول جديد، افتح «حسابي» ثم «أدوات الاختبار» واختار «إعادة ضبط الرصيد والجدول».')}<button onClick={()=>open(4)}>{t('حسابي')}</button></article>
   return <>
-  <More {...{tab,open,upcoming,classes:all,day,time,tools}}>{children}</More>
-  <nav aria-label={ar?"التنقل الرئيسي":"Main"}>{[0,1,6,2,4].map(i=><button key={i} aria-current={tab===i||(i===6&&tab>=7&&tab<=11)?'page':undefined} onClick={()=>open(i)}><Icon i={i}/>{nav[i]}</button>)}</nav>
+  <More {...{tab,open,upcoming,classes:all,day,time,tools,s,display,rename}}>{children}</More>
+  <nav aria-label={ar?"التنقل الرئيسي":"Main"}>{[0,1,6,2,4].map(i=><button key={i} aria-current={tab===i||(i===6&&tab>=7&&tab<=11||i===4&&[3,5,12,13].includes(tab))?'page':undefined} onClick={()=>open(i)}><Icon i={i}/>{nav[i]}</button>)}</nav>
   {notice&&<aside role="status" className={receipt?'receipt':''}>{notice}{receipt&&<><strong>{receipt.detail} · {receipt.body}</strong><small>{t('رصيد الباقة')} · {s.left}{t(' من ')}{s.count}</small><button onClick={()=>open(receipt.op==='book'?2:1)}>{receipt.op==='book'?t('حجوزاتي'):t('عرض الجدول')}</button></>}</aside>}
   {tab===0&&<>
-    <p className="today">{day(now)}</p><h1>{t('أهلًا يا كريم')}</h1>
+    <p className="today">{day(now)}</p><h1>{ar?'أهلًا يا ':'Welcome, '}<bdi>{display}</bdi></h1>
     <section className="hero">
       <svg aria-hidden="true" viewBox="0 0 340 114" preserveAspectRatio="none">
         <circle cx="62" cy="50" r="30" fill="#ffc88e"/>
