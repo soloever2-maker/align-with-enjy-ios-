@@ -42,7 +42,7 @@ try{
   assert.equal(await p.$$eval('.session',x=>x.length),6)
   await press('.only')
   await press('.dates button:nth-child(2)')
-  assert.equal(await p.$$eval('.session small:first-of-type',els=>new Set(els.map(e=>e.textContent)).size),1)
+  assert.equal(await p.$$eval('.session .className small',els=>new Set(els.map(e=>e.textContent)).size),1)
   await press('.dates button:first-child')
   await press('.book')
   await check('.sheet[open] .warning')
