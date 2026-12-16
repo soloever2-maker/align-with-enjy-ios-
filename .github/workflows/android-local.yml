@@ -48,7 +48,7 @@ jobs:
         with:
           name: unsigned-internal
           path: unsigned
-      - name: Verify both versions with one signer
+      - name: Verify Lab update signature
         id: verify
         shell: bash
         env:
@@ -71,7 +71,7 @@ jobs:
             keytool -genkeypair -alias test -keystore "$tmp/key.p12" -storetype PKCS12 -storepass:env PFX_PASS -keyalg RSA -keysize 3072 -dname 'CN=CI only' -validity 2
           fi
           unset BETA_PACKAGE
-          for v in 5; do
+          for v in 6; do
             apk=signed/EnjyLab-$v.apk
             "$tools/zipalign" -f -P 16 4 "unsigned/EnjyBeta-$v.apk" "$tmp/aligned.apk"
             "$tools/apksigner" sign --ks "$tmp/key.p12" --ks-type PKCS12 --ks-pass env:PFX_PASS --out "$apk" "$tmp/aligned.apk"
@@ -81,9 +81,9 @@ jobs:
             if grep -q 'android.permission.INTERNET' "$tmp/info"; then exit 1; fi
             sha256sum "$apk"
           done
-          cat "$tmp/cert5"
+          cat "$tmp/cert6"
           if [ -f "$tmp/config" ]; then
-            grep -Fi 'c6964a2fc5680d12c8b817225284cb88de0c748e497b372a5adea29e64a3d02f' "$tmp/cert5"
+            grep -Fi 'c6964a2fc5680d12c8b817225284cb88de0c748e497b372a5adea29e64a3d02f' "$tmp/cert6"
           fi
       - uses: actions/upload-artifact@v4
         if: steps.verify.outputs.persistent == 'true'
