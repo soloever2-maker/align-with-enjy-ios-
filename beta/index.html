@@ -1,3 +1,34 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:"><title>Enjy Lab</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f6f2e7;color:#104649;font:18px/1.7 sans-serif;min-height:100svh;display:grid;place-items:center}main{width:min(92%,430px);padding:32px 12px;text-align:center}b{color:#99401b;letter-spacing:3px;font-size:14px}h1{font-size:32px;margin:24px 0 8px}button{display:block;width:100%;border:2px solid #00646b;border-radius:30px;background:#00646b;color:white;padding:12px;font:inherit;font-weight:bold;margin:14px 0}.alt{color:#00646b;background:transparent}button:disabled{opacity:.6}footer{border-top:1px solid #cad3c9;padding-top:20px;margin-top:34px;font-size:15px}body{display:block}main{margin:auto;padding-top:max(22px,env(safe-area-inset-top));width:94%;max-width:520px}nav,.row,.meter{display:flex;align-items:center;justify-content:space-between;gap:5px}nav{margin:18px 0;position:sticky;top:0;background:#f6f2e7;padding:8px 0;z-index:2}nav button{margin:0;padding:10px 2px;font-size:16px;background:transparent;color:#104649;border:0;min-height:48px}nav button[aria-pressed=true]{background:#00646b;color:white}header,article,aside,dialog{padding:20px;border-radius:24px;text-align:right;margin-bottom:14px}header{background:linear-gradient(130deg,#06494f,#00676b);color:white}header strong{font-size:23px}article{background:#fffdf8;border:1px solid #e3ddcf}article button{margin-bottom:0}.row{flex-wrap:wrap}.row span,small{font-size:16px}article span,small{color:#933d1b}.meter{margin:16px 0}.meter i{flex:1;height:8px;border-radius:9px;background:#ffffff38}.meter .fill{background:#ffce99}aside{background:#fce2c6;color:#693215}h1,h2{font-size:25px;text-align:right}p{font-size:17px;text-align:right}dialog{position:fixed;inset:0;margin:auto;width:min(90%,380px);border:none;color:#104649;background:#fffdf8}dialog::backdrop{background:#082e34a8}button:focus-visible{outline:3px solid #c87626;outline-offset:2px}ol,details{text-align:right}li{padding-block:10px;border-bottom:1px solid #10464933}summary,label{display:block;cursor:pointer;padding:14px 0}input{width:22px;height:22px;vertical-align:middle;accent-color:#00646b}</style>
-<main><b dir="ltr"></b><section id="root"></section><footer>اختبار محلي على الجهاز فقط<br>لا تحتاج لبيانات حسابك الحقيقي</footer></main><script src="stage.js"></script><script src="app.js"></script></html>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f1e6;color:#183438;font:1.125rem/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:550px;margin:auto;padding:max(20px,env(safe-area-inset-top)) 16px calc(130px + env(safe-area-inset-bottom))}
+.brand,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.brand{color:#075961;padding-bottom:12px;border-bottom:1px solid #ccd6cd}
+.brand span{font:italic 1.35rem Georgia,serif}.brand b{color:#8b451f;font-size:.8125rem;letter-spacing:1px}
+h1,h2,h3,p{margin:12px 0}h1{font-size:1.7rem}h2{font-size:1.3rem}h3{font-size:1.25rem;text-align:right;margin:6px 0}
+button,summary,label{font:inherit;cursor:pointer;min-height:50px}
+button{width:100%;border:2px solid transparent;background:#00646b;color:white;border-radius:16px;font-weight:700;margin:12px 0 0;padding:10px 12px}
+button:disabled{opacity:.65;cursor:default}button:active{filter:brightness(.90)}
+button:focus-visible,summary:focus-visible{outline:3px solid #98421a;outline-offset:2px}
+.alt{background:white;color:#065c62;border-color:#91b9b7}.cancel{color:#8b3c21;border-color:#dbb6a3}
+nav{position:fixed;bottom:0;right:0;left:0;max-width:550px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:7px 5px calc(7px + env(safe-area-inset-bottom));margin:auto;background:#fffefb;border-top:1px solid #dce2da;z-index:10;box-shadow:0 -6px 28px #18343809}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;justify-content:center;background:transparent;color:#415656;font-size:.9rem;margin:0;padding:8px 0;border:0;line-height:1.5}
+nav button[aria-current]{background:#dceee8;color:#004d54}
+.hero,header,article,aside,dialog,.balance,details{display:block;padding:18px;border-radius:22px;background:#fffefa;border:1px solid #dce2da;margin:0 0 16px}
+.hero,header{background:#075961;color:white;position:relative;overflow:hidden;border:0}
+.hero{padding:22px 20px 68px}.hero h2{font-size:1.55rem;line-height:1.35;margin:6px 0;text-align:right}
+.hero svg{position:absolute;width:100%;bottom:0;left:0;height:96px;pointer-events:none}
+.hero button{position:relative;background:#fff7e9;color:#064f52;width:auto;padding-inline:20px;display:block}
+.balance,.balance:disabled{font-weight:400;text-align:right;color:inherit;opacity:1}
+.remaining{display:flex;align-items:baseline;gap:8px}.remaining em{font-size:2rem;color:#00646b;font-style:normal;font-weight:bold}
+.balance .row:last-child{font-size:1rem}.balance strong{color:#075961}
+.meter{display:flex;gap:5px;margin:5px 0 14px}.meter i{flex:1;height:9px;background:#e1e7e4;border-radius:8px}.meter .fill{background:#006d77}
+.tag{font-size:1rem;color:#793e1e;background:#f7e6d9;border-radius:13px;padding:3px 10px}
+.ok{background:#dfefe6;color:#195343}.time{font-weight:bold;color:#00646b}
+aside,.warning{background:#fce6d4;color:#743411}.warning{padding:10px;border-radius:14px;font-size:1rem}
+summary{color:#075961;font-weight:bold;padding:10px 0}details{padding:10px 16px}details details{margin:14px 0;border-color:#e8c8b4}
+input{width:24px;height:24px;vertical-align:middle;accent-color:#00646b}label{display:block}
+dialog:not([open]){display:none}dialog{margin:auto;width:min(92%,410px);max-height:88svh;overflow:auto;color:#183438}dialog::backdrop{background:#082e3499}
+footer{text-align:center;margin-top:24px;color:#476361;font-size:.95rem}li{padding:10px 0;border-bottom:1px solid #ccd6cd}
+@media(max-width:360px){main{padding-inline:12px}nav button{font-size:.84rem}.hero,article,.balance{padding-inline:14px}}
+</style><main><div class="brand" dir="ltr"><span>Align with Enjy</span><b></b></div><section id="root"></section><footer>نسخة تجريبية · البيانات على الجهاز فقط</footer></main><script src="stage.js"></script><script src="app.js"></script></html>
