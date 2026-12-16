@@ -14,7 +14,8 @@ try{
  browser=await puppeteer.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']})
  for(const width of [320,390,430]){
   const context=await browser.createBrowserContext()
-  const p=await context.newPage(), errors=[]
+  const errors=[]
+  let p=await context.newPage()
   p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
   await p.setViewport({width,height:760,isMobile:true,hasTouch:true})
   await p.evaluateOnNewDocument(()=>{localStorage.member='demo';localStorage.setItem('align_bio_native','fixture')})
@@ -58,7 +59,11 @@ try{
   assert.equal(await p.evaluate(()=>localStorage.getItem('align_bio_native')),'fixture')
   assert.deepEqual(errors,[])
   console.log('UI checks passed',width)
-  await p.goto('http://127.0.0.1:'+srv.address().port+'/?reopen')
+  await p.close()
+  p=await context.newPage()
+  p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
+  await p.setViewport({width,height:760,isMobile:true,hasTouch:true})
+  await p.goto('http://127.0.0.1:'+srv.address().port+'/')
   await check('.hero strong')
   assert.equal(await p.$eval('.remaining em',x=>x.textContent),'3')
   await press('.hero button')
